@@ -22,6 +22,7 @@ import anvil.tables as tables
 
 from . import common as C
 from . import Boards
+from . import Subscriptions
 
 PREFIX = "psk_"
 ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789"
@@ -91,6 +92,8 @@ def create_api_key(name, scopes=None, link_ids=None, days=90):
     name = C.text(name, 60)
     if len(name) < 2:
         return C.fail("Give the key a name you'll recognise, like \"Claude on my laptop\".")
+    if not Subscriptions.active(me):   # paid plan: new keys (keys that already exist keep working)
+        return dict(C.fail(Subscriptions.LOCKED_MESSAGE), locked=True, feature="API and MCP access")
     now = C.now()
     active = [k for k in app_tables.api_keys.search(user=me) if key_state(k, now) == "active"]
     if len(active) >= MAX_KEYS:

@@ -89,6 +89,19 @@ and the Privacy & Terms page (footer link, `#legal`).
 - **Users:** search, make admin, disable an account (which also stops their API keys).
 - **Demo data:** the public demo link `#f/demo` ("Lumen Notes (demo)", owned by a demo account); remove or reload it.
 
+## Paid plan ($9 a month, off until Stripe is set up)
+
+Free: one site (feedback link) with the panel, tickets and user stories; the sample link doesn't count. Pro, $9 a month
+($90 a year, 14-day trial): more sites, the public roadmap, new API keys (Claude Code CLI/MCP and scripts), and no
+"Prepsto" link in the panel and on the roadmap. Only new actions are checked: links, roadmaps and API keys that already
+exist keep working, so the panels in the other apps never change. Admins (the App Secret `admin_emails`) are always
+unlocked; their panels keep the Prepsto link unless they buy a plan. It is **off until the App Secret
+`stripe_secret_key` is set** (then everything is exactly as before). Checks: `Boards.save_board` (FREE_SITES, roadmap
+switched on), `ApiKeys.create_api_key`, `Roadmap.branded` (panel + roadmap). Kit: `Subscriptions.py`,
+`client_code/subscription.py`, prices in `server_code/subscriptions_config.py`; Admin -> Paid plans,
+Profile -> Plan and billing. Integrations don't exist yet, so nothing is gated for them.
+Setup: `APP_MAKER/money/lifetime/STRIPE_SETUP.md`.
+
 ## Setting it up in Anvil (once)
 
 1. In the Anvil editor: **Create app → Clone from GitHub**, and paste `https://github.com/arkulinskis/prepsto`.

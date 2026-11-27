@@ -45,6 +45,7 @@ class Roadmap(RoadmapTemplate):
         window.document.title = "Roadmap · " + b["name"]
         anvil.js.get_dom_node(self.page).style.setProperty("--pc", b.get("color") or "#2b59ff")
         self.board_name.text = b["name"]
+        self.home_link.visible = b.get("branding", True) is not False   # paid plan: no "Roadmap by Prepsto"
         self.updated.text = ("Roadmap · updated " + state.ago(d["updated"])) if d.get("updated") else "Roadmap"
         self.back_link.visible = bool(b.get("site_url"))
         if b.get("site_url"):

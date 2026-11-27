@@ -13,6 +13,7 @@ import anvil.tables as tables
 
 from . import common as C
 from . import Insights, Samples, DemoData, Tracking, Roadmap
+from . import Subscriptions
 
 KINDS = {"bug": "Bug", "idea": "Idea", "praise": "Praise", "question": "Question", "other": "Other"}
 DEFAULT_KINDS = ["bug", "idea", "praise", "question"]
@@ -20,6 +21,7 @@ DEFAULTS = {"prompt": "How can we make this better?", "thanks": "Thank you! We r
             "label": "Feedback", "color": "#2b59ff", "position": "right"}
 SLUG_CHARS = "abcdefghjkmnpqrstuvwxyz23456789"
 MAX_BOARDS = 100
+FREE_SITES = 1   # paid plan (Subscriptions) for more; the sample link doesn't count; existing links keep working
 SUBMITS_PER_HOUR = 12
 
 
@@ -140,10 +142,16 @@ def save_board(board_id, data):
         return C.fail("Give the link a name (at least 2 characters).")
     if not d["kinds"]:
         return C.fail("Choose at least one kind of feedback.")
-    if board_id:
-        b = owned_board(board_id, me)
-        if b is None:
-            return C.fail("That link doesn't exist, or it isn't yours.")
+    b = owned_board(board_id, me) if board_id else None
+    if board_id and b is None:
+        return C.fail("That link doesn't exist, or it isn't yours.")
+    # Paid plan (off while there's no Stripe key; admins always pass): a second link, and switching a roadmap on.
+    owned = [x for x in my_boards(me, owned_only=True) if not x["is_sample"]]
+    if b is None and len(owned) >= FREE_SITES and not Subscriptions.active(me):
+        return dict(C.fail(Subscriptions.LOCKED_MESSAGE), locked=True, feature="More sites")
+    if d["roadmap"] and not Roadmap.roadmap_on(b) and not Subscriptions.active(me):
+        return dict(C.fail(Subscriptions.LOCKED_MESSAGE), locked=True, feature="Public roadmap")
+    if b is not None:
         _write(lambda v: b.update(**v), d)
     else:
         if len(my_boards(me, owned_only=True)) >= MAX_BOARDS:
@@ -227,6 +235,8 @@ def widget_config(slug):
     out["roadmap"] = C.col(b, "roadmap") is True
     if out["roadmap"]:  # only then: links without a roadmap get exactly what they always got
         out["ideas"] = Roadmap.ideas(b)
+    if not Roadmap.branded(b):  # paid plan: no "Prepsto" link in the panel (key absent = as before)
+        out["branding"] = False
     return C.ok(board=out, kinds=KINDS)
 
 

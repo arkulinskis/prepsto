@@ -22,6 +22,7 @@ from anvil.tables import app_tables
 
 from . import common as C
 from . import Insights, Tracking
+from . import Subscriptions
 
 SEGMENTS = [("draft", "Considering"), ("ready", "Planned"), ("in_progress", "Building"), ("shipped", "Shipped")]
 VOTES_PER_HOUR = 20
@@ -40,6 +41,19 @@ def available():
         return True
     except Exception:
         return False
+
+
+def branded(b):
+    """Show the "Prepsto" link in the panel and on the roadmap? False only when the gate is on and the link's owner has
+    a paid plan of their own (an admin without a plan keeps it). Never raises: ~50 apps' panels depend on this."""
+    try:
+        if b is None or not Subscriptions.gate_on():
+            return True
+        p = Subscriptions.plan_of(b["owner"])
+        return not (p is not None and p["status"] in Subscriptions.ACTIVE)
+    except Exception as ex:
+        print("branded check failed:", ex)
+        return True
 
 
 def roadmap_on(b):
@@ -113,7 +127,7 @@ def roadmap_get(slug):
     stamps = [s["updated"] for s in rows if s["updated"] is not None]
     return C.ok(board={"name": b["name"], "color": b["color"] or "#2b59ff", "site_url": b["site_url"] or "",
                        "is_open": b["is_open"] is not False, "slug": b["slug"], "ask_email": b["ask_email"] is not False,
-                       "tracking": Tracking.tracking_on(b)},
+                       "tracking": Tracking.tracking_on(b), "branding": branded(b)},
                 stories=cards, updated=C.iso(max(stamps)) if stamps else None,
                 segments=[{"key": k, "label": label} for k, label in SEGMENTS])
 

@@ -143,6 +143,8 @@ changing text, Buttons with roles, JS only for engines). Prepsto specifics:
 - **Plug in AI:** `_ai_analyze` / `_ai_draft` in Insights.py, `PROVIDER = "ai"`, the legal kit (providers, automated_note).
 - **Widget changes:** theme/assets/widget.js is served to other people's sites: dependency-free, ES5, no cookies.
 
+- **Gate a new paid feature** (branch `payments`): server `if not Subscriptions.active(me): return dict(C.fail(Subscriptions.LOCKED_MESSAGE), locked=True, feature="Name")` (state.call opens the plan offer on `locked`; dialogs that call the server directly call `subscription.offer(r["feature"])`); add it to PAID in `subscriptions_config.py`. Never gate `widget_config` / `widget_submit` / `roadmap_get` themselves: ~50 apps' panels depend on them. Gate off = no change.
+
 ## Gotchas
 
 - `python -I` hides PyYAML: check.py, assets.py and test_server.py run without -I; ui_test.py and cli_test.py with -I.

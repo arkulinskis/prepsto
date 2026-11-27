@@ -2,7 +2,7 @@ from anvil import *
 import anvil.server
 
 from ._anvil_designer import ClaudeTemplate
-from ... import px, state
+from ... import px, state, subscription
 
 TABS = [("claude", "Claude Code", "sparkle"), ("cli", "Command line", "terminal"), ("http", "HTTP API", "code")]
 HOME = "https://prepsto.com"
@@ -103,6 +103,8 @@ class Claude(ClaudeTemplate):
         self._new()
 
     def _new(self):
+        if not subscription.gate("API and MCP access"):   # paid plan; existing keys keep working
+            return
         from ...Dialogs.NewKey import NewKey
         r = alert(NewKey(links=self.links), buttons=[], role="app-dialog")
         if not r:

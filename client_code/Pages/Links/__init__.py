@@ -3,7 +3,7 @@ import anvil.js
 import anvil.server
 
 from ._anvil_designer import LinksTemplate
-from ... import px, router, state
+from ... import px, router, state, subscription
 
 SWATCHES = ["#2b59ff", "#0c0e14", "#ff5a1f", "#0f8a5f", "#7c3aed", "#e11d74", "#0891b2"]
 BLANK: dict = {"id": "", "name": "", "site_url": "", "prompt": "How can we make this better?", "thanks": "Thank you! We read every message.",
@@ -149,6 +149,8 @@ class Links(LinksTemplate):
 
     @handle("roadmap_box", "change")
     def roadmap_box_change(self, **event_args):
+        if self.roadmap_box.checked and not self.cur.get("roadmap") and not subscription.gate("Public roadmap"):
+            self.roadmap_box.checked = False   # paid plan; roadmaps that are already on stay on
         self._paint()
 
     @handle("save_button", "click")

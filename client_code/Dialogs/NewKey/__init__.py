@@ -2,7 +2,7 @@ from anvil import *
 import anvil.server
 
 from ._anvil_designer import NewKeyTemplate
-from ... import state
+from ... import state, subscription
 
 DAYS = [("30 days", 30), ("90 days", 90), ("1 year", 365), ("Never", 0)]
 
@@ -58,6 +58,8 @@ class NewKey(NewKeyTemplate):
             self.create_button.enabled = True
         if not r.get("ok"):
             self.error.text, self.error.visible = r.get("error") or "That didn't work.", True
+            if r.get("locked"):
+                subscription.offer(r.get("feature"))
             return
         self.raise_event("x-close-alert", value=r)
 

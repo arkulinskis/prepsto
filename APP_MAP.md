@@ -32,6 +32,7 @@ around them with an offset instead of whole files.
 - **Update everyone who asked**: `Stories.announce_story` -> `Tracking.reply_row` per linked entry; UI `Dialogs/Announce`.
 - New columns (`boards.roadmap`, `stories.public/public_note/shipped_at`) are always read/written guarded: the panel in
   ~50 other apps must keep working before the Schema Mismatch is accepted. Never change `widget.js` for these.
+- **Paid plan (branch `payments`, 2026-11-27):** kit `Subscriptions.py` + `subscription.py` (Dialogs/PlanOffer, PlanAdmin), config `subscriptions_config.py`. Checks: `Boards.save_board` (FREE_SITES 1, roadmap on), `ApiKeys.create_api_key`, `Roadmap.branded` (`branding` in widget_config / roadmap_get, only sent as False). Replies with `locked` open `subscription.offer()`.
 <!-- /NOTES -->
 
 ## Pages (`client_code/router.py`)

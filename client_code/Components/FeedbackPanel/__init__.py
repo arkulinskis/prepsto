@@ -72,6 +72,7 @@ class FeedbackPanel(FeedbackPanelTemplate):
         self._paint_stars()
         self._mine_bar()
         slug = b.get("slug") or ""
+        self.home_link.visible = b.get("branding", True) is not False   # paid plan: no "Prepsto" link
         self.roadmap_link.visible = bool(b.get("roadmap")) and bool(slug)  # only links with a public roadmap (#r/<code>)
         if self.roadmap_link.visible:
             state.set_attr(self.roadmap_link, "href", px.roadmap_link(slug) if slug != "preview" else None)
