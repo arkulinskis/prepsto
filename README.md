@@ -54,7 +54,7 @@ Keep this list current: it is the first thing read before every change.
   Demo: `#r/demo` (linked from the landing page).
 - **Links** (`#links`, `#links/<id>`, `#links/new`): create and edit links (name, website, question, kinds in your order
   (the first is picked when the panel opens), colour, button text and side, thank-you text, rating/email on or off,
-  open/closed, tracking on/off, public roadmap on/off), up to 100 per account with a live preview; install code tabs (script, link,
+  open/closed, tracking on/off, public roadmap on/off), up to 200 per account with a live preview; install code tabs (script, link,
   own button, HTML link, roadmap); new code (rotates the public code), re-run insights, delete.
 - **Team workspaces:** each link has its owner plus invited teammates (Links → Team card). The owner invites by email
   (the invite appears on the invitee's Overview and bell when they sign in with that email) and can copy an invite link

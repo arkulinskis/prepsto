@@ -20,7 +20,7 @@ DEFAULT_KINDS = ["bug", "idea", "praise", "question"]
 DEFAULTS = {"prompt": "How can we make this better?", "thanks": "Thank you! We read every message.",
             "label": "Feedback", "color": "#2b59ff", "position": "right"}
 SLUG_CHARS = "abcdefghjkmnpqrstuvwxyz23456789"
-MAX_BOARDS = 100
+MAX_BOARDS = 200
 FREE_SITES = 1   # paid plan (Subscriptions) for more; the sample link doesn't count; existing links keep working
 SUBMITS_PER_HOUR = 12
 
