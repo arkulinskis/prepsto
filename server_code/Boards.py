@@ -12,7 +12,7 @@ from anvil.tables import app_tables
 import anvil.tables as tables
 
 from . import common as C
-from . import Insights, Samples, DemoData, Tracking, Roadmap
+from . import Insights, Samples, DemoData, Tracking, Roadmap, Notify
 
 KINDS = {"bug": "Bug", "idea": "Idea", "praise": "Praise", "question": "Question", "other": "Other"}
 DEFAULT_KINDS = ["bug", "idea", "praise", "question"]
@@ -267,6 +267,8 @@ def widget_submit(slug, data):
         Tracking.log(e, "received")
     except Exception as ex:  # the tracking columns aren't in the database yet (Schema Mismatch not accepted): still save it
         print("tracking unavailable:", ex)
-        app_tables.entries.add_row(**row)
+        e = app_tables.entries.add_row(**row)
+        Notify.new_ticket(e)
         return C.ok(thanks=b["thanks"] or DEFAULTS["thanks"], track=None)
+    Notify.new_ticket(e)
     return C.ok(thanks=b["thanks"] or DEFAULTS["thanks"], track=e["track"] if Tracking.tracking_on(b) else None)

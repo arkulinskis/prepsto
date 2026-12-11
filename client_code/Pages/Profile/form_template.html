@@ -29,6 +29,15 @@
           <anvil-component type="Button" name="reset_button" prop:text="Email me a reset link" prop:role='["btn", "ic-mail"]'></anvil-component>
         </div>
       </div>
+      <div class="ui-card ui-stack pf-notify">
+        <h3>Email notifications</h3>
+        <anvil-component type="CheckBox" name="notify_box" prop:text="Email me when new feedback arrives on my links"></anvil-component>
+        <label class="ui-field"><span>Send them to</span>
+          <anvil-component type="TextBox" name="notify_to_box" prop:type="email"></anvil-component>
+        </label>
+        <anvil-component type="Label" name="notify_hint" prop:role='["fine-print"]'></anvil-component>
+        <anvil-component type="Button" name="notify_save" prop:text="Save notifications" prop:role='["btn", "btn-primary", "ic-mail"]'></anvil-component>
+      </div>
       <div class="ui-card pf-more">
         <div class="pf-links">
           <a href="#claude"><i class="ic ic-code"></i>Claude &amp; API keys</a>

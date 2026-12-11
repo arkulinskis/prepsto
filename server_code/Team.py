@@ -2,7 +2,7 @@
 
 - The owner invites by email. The invite shows up for anyone signed in with that email (Overview -> Invitations,
   and a bell notification if they already have an account), and the owner can also copy an invite link
-  (#join/<token>) and send it themselves: Prepsto sends no email. Whoever opens the link signed in can join
+  (#join/<token>) and send it themselves: Prepsto sends no invite email. Whoever opens the link signed in can join
   (the token is the secret), then the invite is bound to their account.
 - Members can do everything with the link's feedback and stories (triage, assign, comment, stories, exports).
   Only the owner changes the link's settings, its team, its code, or deletes it.

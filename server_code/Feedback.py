@@ -4,6 +4,7 @@ from anvil.tables import app_tables
 import anvil.tables as tables
 
 from . import common as C
+from . import Notify
 
 KINDS = {"bug": "Bug", "idea": "Idea", "question": "Question", "other": "Other"}
 STATUSES = ["new", "read", "done"]
@@ -33,6 +34,7 @@ def submit_feedback(kind, message, email=None, context=None):
     app_tables.feedback.add_row(user=user, name=C.name_of(user) if user else "Guest", email=email or None,
                                 kind=kind if kind in KINDS else "other", message=message,
                                 context=_context(context), status="new", note="", created=C.now())
+    Notify.app_feedback(kind if kind in KINDS else "other", message, C.name_of(user) if user else "Guest", email)
     return C.ok()
 
 

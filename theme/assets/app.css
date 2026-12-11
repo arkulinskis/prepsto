@@ -1040,6 +1040,7 @@ html.ui-modal-open { overflow: hidden; }
 .anvil-role-pf-title { font: 800 1.8rem/1.08 var(--font-display); color: var(--c-ink); }
 .pf-pw { margin-top: 22px; }
 .pf-more { margin-top: 16px; }
+.pf-notify { margin-top: 16px; }
 .anvil-role-strong { font-weight: 800; }
 .anvil-role-stat-num { font: 800 2rem/1.1 var(--font-display); color: var(--c-ink); }
 .ad-stat { text-decoration: none; color: inherit !important; }

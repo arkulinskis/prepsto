@@ -851,7 +851,7 @@ metadata:
 name: Prepsto
 native_deps:
   head_html: |
-    <script src="_/theme/legal-kit.js?v=1415546e48"></script>
+    <script src="_/theme/legal-kit.js?v=57d2c2ba1b"></script>
     <!-- seo:start (APP_MAKER/seo: edit seo/apps/prepsto.json and run seo.py, not here) -->
     <link rel="canonical" href="https://prepsto.com/">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -908,7 +908,7 @@ native_deps:
     <!-- Prepsto feedback panel: every "Submit feedback" link and button opens it (it is the only feedback channel). No floating button, no cookies, nothing loads until it is opened. Codes: APP_MAKER/prepsto-links.json -->
     <script src="https://prepsto.com/_/theme/widget.js" data-prepsto="938ktjj" data-button="false" data-label="Submit feedback" async></script>
     <link rel="stylesheet" href="_/theme/icons.css?v=256ef68d13">
-    <link rel="stylesheet" href="_/theme/app.css?v=e3f1dfe85e">
+    <link rel="stylesheet" href="_/theme/app.css?v=b949aebc46">
     <script src="_/theme/app-kit.js?v=89aa07a77b"></script>
     <script src="_/theme/px.js?v=46204cc340"></script>
 package_name: Prepsto
@@ -940,6 +940,9 @@ services:
 - client_config: {}
   server_config: {}
   source: /runtime/services/anvil/secrets.yml
+- client_config: {}
+  server_config: {}
+  source: /runtime/services/anvil/email.yml
 startup:
   module: startup
   type: module

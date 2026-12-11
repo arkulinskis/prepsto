@@ -195,6 +195,39 @@ anvil.server.session.use("visitor2")
 ok(call("widget_submit", nb3["slug"], {"kind": "idea", "message": "Please add dark mode, I love the app", "rating": 5}))
 ok(call("widget_submit", nb3["slug"], {"kind": "bug", "message": "Login button hidden on my phone"}))
 as_user(ana)
+
+# ---------------------------------------------------------------------------------- email notifications (Notify.py)
+import anvil.email  # noqa: E402
+assert denied("get_notify_prefs") is False  # signed in as ana
+np_ = ok(call("get_notify_prefs"))["prefs"]
+assert np_["on"] is True and np_["to"] == np_["default_to"]
+bad(call("set_notify_prefs", True, "not-an-email"))
+np_ = ok(call("set_notify_prefs", True, "Owner@Test.dev"))["prefs"]
+assert np_["to"] == "owner@test.dev" and np_["on"]
+anvil.email.OUTBOX.clear()
+as_user(None)
+anvil.server.session.use("visitor3")
+ok(call("widget_submit", nb3["slug"], {"kind": "idea", "message": "Mail me <b>please</b>", "rating": 4, "email": "fan@test.dev"}))
+sent = [m for m in anvil.email.OUTBOX if m["to"] == "owner@test.dev"]
+assert len(sent) == 1 and "Idea" in sent[0]["subject"] and "&lt;b&gt;" in sent[0]["html"] and "fan@test.dev" in sent[0]["text"], sent
+assert all("@example.com" not in m["to"] for m in anvil.email.OUTBOX)
+as_user(ana)
+ok(call("set_notify_prefs", False, ""))
+anvil.email.OUTBOX.clear()
+as_user(None)
+anvil.server.session.use("visitor4")
+ok(call("widget_submit", nb3["slug"], {"kind": "bug", "message": "No mail for this one"}))
+assert not [m for m in anvil.email.OUTBOX if m["to"] in ("owner@test.dev",)]
+as_user(None)
+assert denied("get_notify_prefs") and denied("set_notify_prefs", True, "")
+anvil.email.OUTBOX.clear()
+anvil.server.session.use("visitor5")
+ok(call("submit_feedback", "bug", "The app feedback reaches the admins"))
+assert [m["to"] for m in anvil.email.OUTBOX] == []  # admin@example.com (faked secret) is never mailed
+as_user(ana)
+ok(call("set_notify_prefs", True, ""))
+for r_ in [r_ for r_ in T.entries.search() if r_["message"] in ("Mail me <b>please</b>", "No mail for this one")]:
+    r_.delete()  # keep the counts below as they were
 ov = call("get_overview")
 assert ov["total"] == len(M["Samples"].ENTRIES) + 2 and len(ov["daily"]) == 14 and len(ov["boards"]) == 2
 assert sum(ov["sentiment"].values()) > 0 and ov["stories"] == 2 and ov["kinds"]

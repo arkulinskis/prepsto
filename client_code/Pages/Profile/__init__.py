@@ -11,6 +11,26 @@ class Profile(ProfileTemplate):
         super().__init__(**properties)
         self._show_me()
         self._show_theme()
+        self._show_notify()
+
+    def _show_notify(self, p=None):
+        if p is None:
+            r = state.call_quiet("get_notify_prefs")
+            p = r.get("prefs") if isinstance(r, dict) else None
+        if not p:
+            self.notify_hint.text = "Couldn't load your email settings. Try again in a moment."
+            return
+        self.notify_box.checked = bool(p.get("on"))
+        self.notify_to_box.text = p.get("to") or ""
+        self.notify_to_box.placeholder = p.get("default_to") or ""
+        self.notify_hint.text = "One email per new piece of feedback, to you and each teammate who has this on. Leave the address empty to use your account email."
+
+    @handle("notify_save", "click")
+    def notify_save_click(self, **event_args):
+        r = state.call("set_notify_prefs", bool(self.notify_box.checked), (self.notify_to_box.text or "").strip())
+        if r:
+            self._show_notify(r["prefs"])
+            state.toast("Email notifications " + ("on" if r["prefs"]["on"] else "off"), "ok")
 
     def _show_me(self):
         me = state.me()
