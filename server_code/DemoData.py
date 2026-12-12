@@ -82,7 +82,8 @@ def remove(remember=True):
     for name in DEMO_TABLES:
         try:
             rows = list(getattr(app_tables, name).search(is_demo=True))
-        except Exception:  # a table that isn't in the database yet (new schema not accepted)
+        except Exception as ex:  # a table that isn't in the database yet (new schema not accepted)
+            print("demo remove skipped %s: %r" % (name, ex))
             continue
         for r in rows:
             r.delete()

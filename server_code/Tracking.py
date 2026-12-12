@@ -136,9 +136,11 @@ def team_view(r, me):
 
 def delete_rows(entry=None, board=None):
     try:
-        rows = list(app_tables.updates.search(entry=entry) if entry is not None else app_tables.updates.search(board=board))
-    except Exception:  # the updates table isn't in the database yet
+        table = app_tables.updates
+    except AttributeError:  # the updates table isn't in the database yet
         return
+    # anything else must stop the delete: the sender's timeline would otherwise outlive their deleted feedback
+    rows = list(table.search(entry=entry) if entry is not None else table.search(board=board))
     for u in rows:
         u.delete()
 
