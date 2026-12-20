@@ -9,7 +9,7 @@ from ... import state
 class Landing(LandingTemplate):
     """#landing: what visitors see first (and "About" for members). All static copy in the template; the hero is a
     CSS-only loop (the panel on a site, the inbox that sorts itself, the story it becomes). Members see "Open your
-    dashboard" instead of the sign-up buttons. The video cover turns into YouTube's player only when pressed."""
+    dashboard" instead of the sign-up buttons. The two video covers (pitch + how-to) turn into YouTube's player only when pressed."""
 
     def __init__(self, args=(), **properties):
         super().__init__(**properties)
@@ -19,3 +19,6 @@ class Landing(LandingTemplate):
 
     def play_click(self, event):
         window.PX.playVideo(self.dom_nodes["yt_cover"])
+
+    def play_howto_click(self, event):
+        window.PX.playVideo(self.dom_nodes["yt_cover_howto"])
